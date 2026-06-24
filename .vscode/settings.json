@@ -1,0 +1,18 @@
+{
+    "python-envs.pythonProjects": [],
+
+    // Use the project's Python 3.11 venv so Pylance can resolve Django/DRF imports.
+    "python.defaultInterpreterPath": "${workspaceFolder}/backend/.venv/bin/python",
+    "python.analysis.extraPaths": ["${workspaceFolder}/backend"],
+    "python.terminal.activateEnvironment": true,
+    "python.envFile": "${workspaceFolder}/backend/.env",
+
+    "[python]":         { "editor.tabSize": 4, "editor.insertSpaces": true },
+    "[javascriptreact]": { "editor.tabSize": 2, "editor.insertSpaces": true },
+
+    "files.exclude": {
+        "**/__pycache__":    true,
+        "**/.pytest_cache":  true,
+        "**/node_modules":   true
+    }
+}

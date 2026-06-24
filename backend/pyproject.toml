@@ -1,0 +1,61 @@
+[project]
+name = "smarthire-backend"
+version = "1.0.0"
+description = "SmartHire AI — Backend API"
+requires-python = ">=3.11"
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["migrations", "static", "media"]
+
+[tool.ruff.lint]
+select = [
+  "E",   # pycodestyle
+  "F",   # pyflakes
+  "I",   # isort
+  "B",   # bugbear
+  "UP",  # pyupgrade
+  "S",   # bandit
+  "C90", # mccabe
+  "DJ",  # django
+  "RUF", # ruff-specific
+]
+ignore = ["S101", "S105", "S106"]  # asserts/passwords in tests
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S", "ARG"]
+"**/settings/*.py" = ["E501"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.testing"
+python_files = ["test_*.py", "tests.py"]
+addopts = "-ra --strict-markers --strict-config"
+markers = [
+  "slow: marks tests as slow",
+  "integration: marks tests as integration",
+]
+
+[tool.coverage.run]
+source = ["apps", "core"]
+omit = ["*/migrations/*", "*/tests/*", "*/admin.py", "*/apps.py"]
+branch = true
+
+[tool.coverage.report]
+precision = 2
+show_missing = true
+skip_covered = false
+fail_under = 80
+
+[tool.mypy]
+python_version = "3.11"
+plugins = ["mypy_django_plugin.main", "mypy_drf_plugin.main"]
+strict_optional = true
+ignore_missing_imports = true
+
+[tool.django-stubs]
+django_settings_module = "config.settings.development"

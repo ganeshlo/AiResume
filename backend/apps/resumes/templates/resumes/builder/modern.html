@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{ personal.full_name|default:"Resume" }} — Modern</title>
+  <style>
+    @page { size: A4; margin: 0; }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+      color: #222; line-height: 1.45; font-size: 10.5pt; background: #fff;
+    }
+    .grid { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
+    aside {
+      background: {{ accent }}; color: #fff; padding: 26px 20px;
+    }
+    aside h2 {
+      font-size: 9.5pt; text-transform: uppercase; letter-spacing: 1.6px;
+      opacity: .85; margin: 18px 0 6px; font-weight: 600;
+    }
+    aside .name { font-size: 18pt; font-weight: 700; line-height: 1.1; }
+    aside .headline { font-size: 10pt; opacity: .9; margin-top: 4px; }
+    aside .contact span { display: block; font-size: 9.5pt; margin: 3px 0; word-break: break-all; }
+    aside a { color: #fff; text-decoration: none; }
+    aside .skills span {
+      display: inline-block; background: rgba(255,255,255,.18);
+      padding: 3px 8px; border-radius: 4px; font-size: 9pt; margin: 2px 4px 2px 0;
+    }
+    main { padding: 30px 32px; }
+    main h2 {
+      font-size: 11.5pt; text-transform: uppercase; letter-spacing: 1.5px;
+      color: {{ accent }}; margin: 0 0 8px; font-weight: 700;
+    }
+    main section { margin-bottom: 18px; }
+    main h3 { font-size: 11pt; margin: 0; font-weight: 600; }
+    .row1 { display: flex; justify-content: space-between; gap: 12px; }
+    .row1 .right { color: #666; font-size: 9.5pt; white-space: nowrap; }
+    .meta { color: #666; font-size: 9.5pt; margin-top: 2px; font-style: italic; }
+    ul { margin: 6px 0 0 18px; padding: 0; }
+    ul li { margin-bottom: 3px; }
+    
+    .item { margin-bottom: 10px; }
+    p { margin: 0 0 8px; }
+    a { color: {{ accent }}; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="grid">
+    <aside>
+      <div class="name">{{ personal.full_name|default:"Your Name" }}</div>
+      {% if personal.headline %}<div class="headline">{{ personal.headline }}</div>{% endif %}
+
+      <h2>Contact</h2>
+      <div class="contact">
+        {% if personal.email    %}<span>✉ {{ personal.email }}</span>{% endif %}
+        {% if personal.phone    %}<span>☎ {{ personal.phone }}</span>{% endif %}
+        {% if personal.location %}<span>⌖ {{ personal.location }}</span>{% endif %}
+        {% for link in personal.links %}<span>↗ <a href="{{ link.url }}">{{ link.label|default:link.url }}</a></span>{% endfor %}
+      </div>
+
+      {% if content.skills %}
+        <h2>Skills</h2>
+        <div class="skills">
+          {% for s in content.skills %}<span>{{ s }}</span>{% endfor %}
+        </div>
+      {% endif %}
+
+      {% if content.certifications %}
+        <h2>Certifications</h2>
+        {% for c in content.certifications %}
+          <div style="font-size:9.5pt;margin-top:4px;">
+            <div style="font-weight:600;">{{ c.name }}</div>
+            <div style="opacity:.85;">{{ c.issuer }}{% if c.year %} · {{ c.year }}{% endif %}</div>
+          </div>
+        {% endfor %}
+      {% endif %}
+    </aside>
+
+    <main>
+      {% if content.summary %}
+        <section>
+          <h2>Profile</h2>
+          <p>{{ content.summary }}</p>
+        </section>
+      {% endif %}
+
+      {% if content.experience %}
+        <section>
+          <h2>Experience</h2>
+          {% for x in content.experience %}
+            <div class="item">
+              <div class="row1">
+                <h3>{{ x.role|default:"Role" }} <span style="font-weight:400;">· {{ x.company|default:"Company" }}</span></h3>
+                <div class="right">{{ x.start|default:"" }}{% if x.end %} — {{ x.end }}{% endif %}</div>
+              </div>
+              {% if x.location %}<div class="meta">{{ x.location }}</div>{% endif %}
+              {% if x.bullets %}<ul>{% for b in x.bullets %}<li>{{ b }}</li>{% endfor %}</ul>{% endif %}
+            </div>
+          {% endfor %}
+        </section>
+      {% endif %}
+
+      {% if content.projects %}
+        <section>
+          <h2>Projects</h2>
+          {% for p in content.projects %}
+            <div class="item">
+              <h3>{{ p.name }}{% if p.link %} — <a href="{{ p.link }}">{{ p.link }}</a>{% endif %}</h3>
+              {% if p.description %}<p style="margin-top:3px;">{{ p.description }}</p>{% endif %}
+            </div>
+          {% endfor %}
+        </section>
+      {% endif %}
+
+      {% if content.education %}
+        <section>
+          <h2>Education</h2>
+          {% for e in content.education %}
+            <div class="item">
+              <div class="row1">
+                <h3>{{ e.school }}</h3>
+                <div class="right">{{ e.start|default:"" }}{% if e.end %} — {{ e.end }}{% endif %}</div>
+              </div>
+              <div class="meta">{{ e.degree|default:"" }}{% if e.field %} · {{ e.field }}{% endif %}{% if e.gpa %} · GPA {{ e.gpa }}{% endif %}</div>
+              {% if e.details %}<div>{{ e.details }}</div>{% endif %}
+            </div>
+          {% endfor %}
+        </section>
+      {% endif %}
+    </main>
+  </div>
+</body>
+</html>

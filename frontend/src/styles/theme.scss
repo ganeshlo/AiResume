@@ -1,0 +1,169 @@
+// SmartHire AI — theme overrides
+// Override Bootstrap variables BEFORE importing the framework.
+
+$primary:   #4f46e5;   // indigo-600 — accent, used sparingly
+$secondary: #64748b;   // slate-500 — neutral, low-chroma
+$success:   #10b981;   // emerald-500
+$info:      #0ea5e9;   // sky-500
+$warning:   #f59e0b;   // amber-500
+$danger:    #f43f5e;   // rose-500 — softer than pure red
+$dark:      #0f172a;   // slate-900
+
+$body-bg:        #f5f6f9;   // soft, cool, low-chroma canvas
+$body-color:     #1f2933;
+$border-radius:  0.75rem;   // larger, modern corners
+$border-color:   #e9ecf2;   // gentle dividers
+$enable-shadows: true;
+
+// Import Bootstrap last so our overrides are picked up
+@import "bootstrap/scss/bootstrap";
+
+// ── Custom utilities ──────────────────────────────────────
+.shadow-sm-hover {
+  transition: box-shadow 0.15s ease-in-out;
+  &:hover { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important; }
+}
+
+.app-shell {
+  min-height: 100vh;
+}
+
+.nav-pills .nav-link.active {
+  background-color: $primary;
+}
+
+.brand-gradient {
+  background: linear-gradient(135deg, $primary 0%, #7c3aed 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+// ── Modern surface refinements ────────────────────────────
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+// Softer, layered elevation for the ubiquitous .shadow-sm cards
+.shadow-sm {
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04),
+              0 2px 10px rgba(16, 24, 40, 0.05) !important;
+}
+
+.card {
+  border-color: #eef0f5;
+}
+
+.btn { font-weight: 500; }
+
+// KPI cards lift slightly on hover when they link somewhere
+.stat-card {
+  transition: transform 0.15s ease, box-shadow 0.18s ease;
+}
+a.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(16, 24, 40, 0.10) !important;
+}
+
+// ──────────────────────────────────────────────────────────
+// Dashboard shell — a constant navbar + sidebar where ONLY the
+// main content scrolls. Eliminates the "page jump" / refresh feel
+// between routes and keeps the sidebar identical across
+// Student / Recruiter / Admin.
+// ──────────────────────────────────────────────────────────
+.app-shell {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.app-navbar {
+  flex: 0 0 auto;
+  z-index: 1030;
+  // Mute every role's loud block into one calm, low-chroma header.
+  // The translucent dark wash keeps a faint role hue while killing the glare.
+  background-image: linear-gradient(rgba(13, 16, 31, 0.62), rgba(13, 16, 31, 0.62)) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 0 6px 24px rgba(15, 18, 34, 0.10) !important;
+}
+
+.app-body {
+  flex: 1 1 auto;
+  display: flex;
+  min-height: 0;            // let children own their scroll
+}
+
+.app-sidebar {
+  flex: 0 0 250px;          // constant width — never grows or shrinks
+  width: 250px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.app-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-y: auto;         // only the content area scrolls
+  scrollbar-gutter: stable; // reserve scrollbar space → no horizontal jump
+}
+
+// Uniform, smooth sidebar links (identical size for every item)
+.app-sidebar .app-navlink {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 44px;
+  padding: 0.5rem 0.85rem;
+  border-radius: 0.6rem;
+  color: #4b5563;                 // slate-600 — calm default
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;          // plain <a> from NavLink — no underline
+  transition: background-color 0.18s ease, color 0.18s ease;
+
+  i {
+    width: 1.25rem;               // fixed-width icons → labels line up perfectly
+    flex-shrink: 0;
+    text-align: center;
+    font-size: 1.05rem;
+    opacity: 0.9;
+  }
+
+  &:hover {
+    background-color: rgba($primary, 0.06);
+    color: $primary;
+    text-decoration: none;
+  }
+
+  // "You are here" — soft tinted pill + bold accent text + edge bar
+  &.active,
+  &.active:hover {
+    background-color: rgba($primary, 0.10);
+    color: $primary;
+    font-weight: 600;
+  }
+
+  &.active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background-color: $primary;
+  }
+}
+
+// Subtle fade so routed content swaps feel smooth (no hard flash)
+.app-main .container-fluid > * {
+  animation: appFadeIn 0.16s ease-in;
+}
+@keyframes appFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}

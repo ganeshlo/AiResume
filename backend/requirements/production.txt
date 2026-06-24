@@ -1,0 +1,5 @@
+-r base.txt
+
+# Production-only adds
+gevent==24.2.1
+whitenoise==6.6.0

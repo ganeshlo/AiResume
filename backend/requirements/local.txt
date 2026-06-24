@@ -1,0 +1,53 @@
+# Minimal local-dev requirements — boots Django + DRF + Celery + Postgres + Redis fast.
+# Heavy AI libs (sentence-transformers, spacy, google-generativeai) are imported
+# lazily in apps/ai_engine/clients/*.py. Install them only when you actually
+# want to call AI endpoints:
+#
+#   pip install sentence-transformers spacy google-generativeai pdfminer.six python-docx
+#   python -m spacy download en_core_web_sm
+
+# ── Core ──────────────────────────────────────────────────
+Django==5.0.6
+djangorestframework==3.15.1
+djangorestframework-simplejwt==5.3.1
+django-cors-headers==4.3.1
+django-filter==24.2
+django-environ==0.11.2
+django-storages[s3]==1.14.3
+django-extensions==3.2.3
+django-axes==6.4.0
+django-redis==5.4.0
+django-fernet-fields-v2==0.9
+drf-spectacular==0.27.2
+
+# ── Database ──────────────────────────────────────────────
+psycopg[binary]==3.1.19
+pgvector==0.3.0
+
+# ── Async / Queue ─────────────────────────────────────────
+celery[redis]==5.4.0
+django-celery-beat==2.6.0
+django-celery-results==2.5.1
+
+# ── Auth / Security ───────────────────────────────────────
+argon2-cffi==23.1.0
+PyJWT==2.8.0
+cryptography==42.0.7
+
+# ── Light AI deps (small, always-needed) ──────────────────
+pybreaker==1.2.0
+tenacity==8.4.1
+
+# ── File handling ─────────────────────────────────────────
+python-magic==0.4.27
+
+# ── Utils ─────────────────────────────────────────────────
+pydantic==2.7.1
+structlog==24.1.0
+requests==2.32.3
+boto3==1.34.131
+
+# ── Dev tooling ───────────────────────────────────────────
+ipython==8.25.0
+django-debug-toolbar==4.4.2
+werkzeug==3.0.3

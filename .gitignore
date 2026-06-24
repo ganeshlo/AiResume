@@ -1,0 +1,110 @@
+# ──────────────────────────────────────────────────────────────
+# Python / Django
+# ──────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+build/
+dist/
+*.egg
+pip-wheel-metadata/
+
+# Virtual envs
+venv/
+.venv/
+.venv-*/
+env/
+.env
+.env.*
+!.env.example
+!*.example
+
+# Django
+*.log
+*.pot
+*.pyc
+db.sqlite3
+db.sqlite3-journal
+media/
+staticfiles/
+local_settings.py
+
+# Celery
+celerybeat-schedule
+celerybeat.pid
+
+# Coverage
+htmlcov/
+.coverage
+.coverage.*
+.cache
+.pytest_cache/
+.tox/
+nosetests.xml
+coverage.xml
+*.cover
+
+# ──────────────────────────────────────────────────────────────
+# Node / React
+# ──────────────────────────────────────────────────────────────
+node_modules/
+.pnp
+.pnp.js
+coverage/
+build/
+dist/
+.eslintcache
+.parcel-cache
+.next/
+.nuxt/
+.cache/
+
+# Vite
+.vite/
+
+# ──────────────────────────────────────────────────────────────
+# IDEs / Editors
+# ──────────────────────────────────────────────────────────────
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+*.sublime-project
+*.sublime-workspace
+.DS_Store
+Thumbs.db
+
+# ──────────────────────────────────────────────────────────────
+# Docker / Infra
+# ──────────────────────────────────────────────────────────────
+*.pid
+*.sock
+.docker/
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl
+
+# ──────────────────────────────────────────────────────────────
+# AI / ML artefacts
+# ──────────────────────────────────────────────────────────────
+*.pkl
+*.joblib
+*.h5
+*.ckpt
+models/
+.cache/huggingface/
+.cache/torch/
+
+# ──────────────────────────────────────────────────────────────
+# Secrets
+# ──────────────────────────────────────────────────────────────
+*.pem
+*.key
+*.crt
+secrets/

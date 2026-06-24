@@ -1,0 +1,59 @@
+# ──────────────────────────────────────────────────────────────
+# Slim requirements for FREE-tier deployment (Render / Koyeb / Fly).
+#
+# Deliberately EXCLUDES the heavy ML stack — torch, sentence-transformers
+# and spaCy — which together exceed free-tier build/RAM limits. Those are
+# lazy-imported (see apps/ai_engine/clients/*.py), so Django boots without
+# them. Semantic matching uses the offline feature-hashing embedder from
+# `manage.py backfill_embeddings`, and the AI endpoints run in FAKE_MODE.
+#
+# Install with:  pip install -r requirements/free.txt
+# ──────────────────────────────────────────────────────────────
+
+# ── Core ──────────────────────────────────────────────────
+Django==5.0.6
+djangorestframework==3.15.1
+djangorestframework-simplejwt==5.3.1
+django-cors-headers==4.3.1
+django-filter==24.2
+django-environ==0.11.2
+django-storages[s3]==1.14.3
+django-extensions==3.2.3
+django-axes==6.4.0
+django-redis==5.4.0
+django-fernet-fields-v2==0.9
+drf-spectacular==0.27.2
+
+# ── Database ──────────────────────────────────────────────
+psycopg[binary]==3.1.19
+pgvector==0.3.0
+
+# ── Async / Queue (required by INSTALLED_APPS; broker optional) ──
+celery[redis]==5.4.0
+django-celery-beat==2.6.0
+django-celery-results==2.5.1
+
+# ── Auth / Security ───────────────────────────────────────
+argon2-cffi==23.1.0
+PyJWT==2.8.0
+cryptography==42.0.7
+
+# ── AI (Gemini SDK is light; FAKE_MODE works without a key) ──
+google-generativeai==0.7.0
+
+# ── Résumé parsing (light libs; full NER still needs spaCy extra) ──
+pdfminer.six==20240706
+python-docx==1.1.2
+python-magic==0.4.27
+pybreaker==1.2.0
+
+# ── Web server + static ───────────────────────────────────
+gunicorn==22.0.0
+whitenoise==6.6.0
+
+# ── Utils ─────────────────────────────────────────────────
+pydantic==2.7.1
+structlog==24.1.0
+sentry-sdk==2.5.1
+requests==2.32.3
+tenacity==8.4.1
